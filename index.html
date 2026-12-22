@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LCD Lab</title>
+  <meta name="claude:search" content="LCD Lab is a classroom puzzle game that teaches the least common denominator of rational expressions. Players drag colored shape and factor tiles into boxes until every box holds the same smallest set, then factor polynomials with a math keyboard and add fractions. Bright tiles on a clean board, similar to a matching or sorting puzzle.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply a saved light/dark choice before the page draws, so it doesn't flash.
+    try { const t = localStorage.getItem('lcdlab-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="band">
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="12" height="12" rx="3" fill="#ffd166"/><rect x="17" y="17" width="12" height="12" rx="3" fill="#06d6a0"/><rect x="10" y="3" width="12" height="12" rx="3" fill="#ef476f"/></svg>
+        <span>LCD Lab</span>
+      </div>
+      <div class="where">
+        <span id="lvlName">Level 1</span>
+        <span id="stageName" class="tag">Shapes</span>
+      </div>
+      <nav class="tools">
+        <button id="btnTheme" class="icon" title="Switch to dark mode" aria-label="Switch to dark mode"></button>
+        <button id="btnLevels" class="icon" title="Choose a level" aria-label="Choose a level">
+          <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+        </button>
+        <button id="btnReset" class="icon" title="Restart this level" aria-label="Restart this level">
+          <svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.6 4.7l1.9.6A5 5 0 1 0 12 7v3L7.5 6 12 2z"/></svg>
+        </button>
+        <button id="btnHelp" class="icon" title="How to play" aria-label="How to play">
+          <svg viewBox="0 0 24 24"><path d="M11 17h2v2h-2zm1-14a6 6 0 0 1 2.4 11.5c-.9.4-1.4 1-1.4 1.9V16h-2v-.6c0-1.8 1-3 2.6-3.7A4 4 0 1 0 8 8H6a6 6 0 0 1 6-5z"/></svg>
+        </button>
+      </nav>
+    </div>
+    <div class="wrap"><div id="progress" class="progress" aria-hidden="true"></div></div>
+  </header>
+
+  <main class="wrap">
+    <section class="goal">
+      <p id="goalText">Make every box hold the same set of shapes, using the fewest shapes you can.</p>
+      <div id="sum" class="sum" hidden></div>
+    </section>
+
+    <section id="boxes" class="boxes" aria-label="Boxes"></section>
+    <section class="tray">
+      <div class="trayin">
+        <span class="traylabel">Pieces</span>
+        <div id="tray" class="trayrow" aria-label="Pieces you can add"></div>
+      </div>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section id="clear" class="clear" hidden></section>
+  </main>
+
+  <!-- How to play -->
+  <div id="helpModal" class="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <h2 id="helpTitle">How to play</h2>
+      <p>Using the <b>fewest pieces possible</b>, make every box hold exactly the same set of pieces.</p>
+      <ul>
+        <li><b>Drag</b> a piece from the tray into a box, or tap a piece and then tap a box.</li>
+        <li>Pieces that start in a box are locked. To take back a piece you added, tap it or drag it out.</li>
+        <li>Tap a <b>polynomial</b> to type its factors. If you factor it correctly, it splits into factor pieces.</li>
+        <li>The set every box ends up with is the <b>least common denominator</b>.</li>
+      </ul>
+      <div class="row"><button class="primary" data-close>Got it</button></div>
+    </div>
+  </div>
+
+  <!-- Level select -->
+  <div id="levelsModal" class="modal" hidden>
+    <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="levelsTitle">
+      <h2 id="levelsTitle">Choose a level</h2>
+      <div id="levelGrid"></div>
+      <div class="row"><button data-close>Close</button></div>
+    </div>
+  </div>
+
+  <!-- Factor a polynomial -->
+  <div id="factorModal" class="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="factorTitle">
+      <h2 id="factorTitle">Factor it</h2>
+      <div class="fq"><span id="fTarget"></span><span class="eq">=</span></div>
+      <math-field id="mf" aria-label="Your factored answer"></math-field>
+      <p id="fMsg" class="msg" aria-live="polite"></p>
+      <div class="row">
+        <button data-close>Cancel</button>
+        <button id="fCheck" class="primary">Check</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js"></script>
+  <script defer src="levels.js"></script>
+  <script defer src="algebra.js"></script>
+  <script defer src="game.js"></script>
+</body>
+</html>
