@@ -125,7 +125,7 @@ main { flex: 1; padding-top: 28px; padding-bottom: 24px; }
 .chip.selected { transform: translateY(-4px); box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--ink), var(--shadow); }
 .chip.shape.selected { box-shadow: none; border-radius: 50%; outline: 3px solid var(--ink); outline-offset: 3px; }
 .chip.lifting { opacity: .3; }
-.ghost { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; transform-origin: center; scale: 1.1; opacity: .95; }
+.ghost { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; transform-origin: center; opacity: .95; }
 .pop { animation: pop .35s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes pop { from { transform: scale(.3); opacity: 0; } }
 
