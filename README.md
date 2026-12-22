@@ -42,7 +42,7 @@ Each factor keeps its tile color through every step, so students can follow wher
 There is no build step. It is plain HTML, CSS and JavaScript.
 
 - **Locally:** open `index.html` in a browser, or serve the folder with a local server such as VS Code's Live Server.
-- **p5.js web editor:** upload all five files below to the top level of the sketch, next to `index.html`.
+- **p5.js web editor:** upload all the files below to the top level of the sketch, next to `index.html`.
 - **GitHub Pages:** enable Pages for the repo and point it at the folder that contains `index.html`.
 
 An internet connection is required: KaTeX (math display) and MathLive (math input) load from a CDN. If MathLive can't load, the factoring popup falls back to a plain text box, which is still graded.
@@ -56,6 +56,9 @@ An internet connection is required: KaTeX (math display) and MathLive (math inpu
 | `levels.js` | Every level's data. Edit this file to add or change levels. |
 | `algebra.js` | A small polynomial toolkit: parsing, multiplying and checking factorizations. |
 | `game.js` | Rendering, dragging, game rules and the worked steps. |
+| `favicon.svg`, `favicon-32.png` | Browser-tab icon (SVG, with a PNG fallback). |
+| `apple-touch-icon.png` | Icon for "Add to Home Screen" on iPhone and iPad. |
+| `icon-192.png`, `icon-512.png`, `manifest.webmanifest` | App icon and settings, so Chromebooks and Android can install the game like an app. |
 
 ## Adding or editing levels
 

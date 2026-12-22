@@ -144,7 +144,7 @@
     const lv = L(), need = lcdCounts();
     $('#lvlName').textContent = `Level ${S.level + 1} of ${LEVELS.length}`;
     $('#stageName').textContent = stage().name;
-    $('#progress').innerHTML = LEVELS.map((l, i) => `<i class="${i && l.stage !== LEVELS[i - 1].stage ? 'gap ' : ''}${done.has(i) ? 'done ' : ''}${i === S.level ? 'now' : ''}" title="Level ${i + 1}"></i>`).join('');
+    $('#progress').innerHTML = LEVELS.map((l, i) => `<button data-level="${i}" class="${i && l.stage !== LEVELS[i - 1].stage ? 'gap ' : ''}${done.has(i) ? 'done ' : ''}${i === S.level ? 'now' : ''}" data-tip="Level ${i + 1} · ${esc(STAGES[l.stage].name)}" aria-label="Go to level ${i + 1}${done.has(i) ? ', complete' : ''}"${i === S.level ? ' aria-current="step"' : ''}></button>`).join('');
     $('#goalText').textContent = stage().goal;
 
     const sum = $('#sum');
@@ -400,6 +400,8 @@
 
   // Clicks: boxes (tap-to-place), polynomials, buttons.
   document.addEventListener('click', e => {
+    const tab = e.target.closest('#progress [data-level]');
+    if (tab) return loadLevel(+tab.dataset.level);
     const poly = e.target.closest('.poly');
     if (poly && !S.cleared) return openFactor(+poly.dataset.id);
     const box = e.target.closest('.box');

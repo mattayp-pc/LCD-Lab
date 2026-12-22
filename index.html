@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LCD Lab</title>
   <meta name="claude:search" content="LCD Lab is a classroom puzzle game that teaches the least common denominator of rational expressions. Players drag colored shape and factor tiles into boxes until every box holds the same smallest set, then factor polynomials with a math keyboard and add fractions. Bright tiles on a clean board, similar to a matching or sorting puzzle.">
+  <!-- Icons: browser tab (SVG, with a PNG fallback), iPhone/iPad home screen, and installable app -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2346d8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
@@ -19,7 +25,14 @@
   <header class="band">
     <div class="wrap bar">
       <div class="brand">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="12" height="12" rx="3" fill="#ffd166"/><rect x="17" y="17" width="12" height="12" rx="3" fill="#06d6a0"/><rect x="10" y="3" width="12" height="12" rx="3" fill="#ef476f"/></svg>
+        <!-- Logo: three of the game's shape pieces, in their piece colors -->
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1b1e25"/>
+          <circle cx="9.2" cy="9.2" r="5.6" fill="#ef476f"/>
+          <path d="M22.8 2.9l5.45 3.15v6.3l-5.45 3.15-5.45-3.15v-6.3z" fill="#8e5cf6"/>
+          <path d="M9.2 17.6 14.6 27.6H3.8z" fill="#06d6a0" stroke="#06d6a0" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M22.8 16.5 29.3 23 22.8 29.5 16.3 23z" fill="#118ab2"/>
+        </svg>
         <span>LCD Lab</span>
       </div>
       <div class="where">
@@ -39,7 +52,7 @@
         </button>
       </nav>
     </div>
-    <div class="wrap"><div id="progress" class="progress" aria-hidden="true"></div></div>
+    <div class="wrap"><nav id="progress" class="progress" aria-label="Levels"></nav></div>
   </header>
 
   <main class="wrap">
