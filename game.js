@@ -333,6 +333,9 @@
   }
 
   // ---------- dragging (Pointer Events: mouse, touch and pen) ----------
+  // While dragging, the piece floats this many pixels above the pointer, and drops where it is drawn.
+  // That shortens the drag up to the boxes, and on touch screens keeps the piece visible above the finger.
+  const DRAG_LIFT = { mouse: 50, touch: 60 };
   let drag = null;
   let lastTap = { x: -99, y: -99, t: 0 }; // a tap on a piece also fires a click on its box; ignore that click
   document.addEventListener('pointerdown', e => {
@@ -341,7 +344,8 @@
     if (!chip) return;
     e.preventDefault();
     const r = chip.getBoundingClientRect();
-    drag = { chip, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, moved: false, over: null };
+    drag = { chip, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, moved: false, over: null,
+      lift: e.pointerType === "mouse" ? DRAG_LIFT.mouse : DRAG_LIFT.touch };
   });
 
   window.addEventListener('pointermove', e => {
@@ -355,8 +359,9 @@
       document.body.appendChild(drag.ghost);
       if (!drag.chip.hasAttribute('data-tray')) drag.chip.classList.add('lifting');
     }
-    drag.ghost.style.transform = `translate(${e.clientX - drag.dx}px, ${e.clientY - drag.dy}px)`;
-    const under = document.elementFromPoint(e.clientX, e.clientY);
+    // Scale inside the same transform, after translating, so the 10% enlargement never shifts the position.
+    drag.ghost.style.transform = `translate(${e.clientX - drag.dx}px, ${e.clientY - drag.dy - drag.lift}px) scale(1.1)`;
+    const under = document.elementFromPoint(e.clientX, e.clientY - drag.lift); // where the piece is drawn
     const box = under && under.closest('.box');
     if (box !== drag.over) {
       if (drag.over) drag.over.classList.remove('over');
